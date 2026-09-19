@@ -19,344 +19,376 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{
- --bg:#f5f4fb; --surface:#ffffff; --surface-2:#f0eef9; --surface-3:#e9e5f7; --border:#e4e0f3;
- --text:#171223; --text-2:#5f5877; --text-3:#8b84a3;
+ --bg:#f6f5fb; --surface:#ffffff; --surface-2:#f1eff9; --surface-3:#e9e5f7; --border:#e7e3f6;
+ --text:#181321; --text-2:#635d78; --text-3:#8a84a0;
  --primary:#6d28d9; --primary-2:#4f46e5; --accent:#db2777; --accent-2:#f9d976;
  --success:#0f9d70; --danger:#e0304a; --warning:#d18a1a; --info:#0ea5c9;
+ --grad-hero:linear-gradient(135deg,#3d2b7a 0%,#6d28d9 45%,#c026a3 100%);
  --grad-brand:linear-gradient(135deg,#6d28d9 0%,#db2777 100%);
- --grad-brand-soft:linear-gradient(135deg,rgba(109,40,217,.12),rgba(219,39,119,.12));
- --grad-mesh:radial-gradient(circle at 15% 20%,rgba(219,39,119,.35),transparent 45%),radial-gradient(circle at 85% 0%,rgba(79,70,229,.35),transparent 45%),radial-gradient(circle at 50% 100%,rgba(109,40,217,.3),transparent 55%);
- --sidebar-bg:linear-gradient(190deg,#1c1233 0%,#140c26 55%,#0d0819 100%);
- --sidebar-border:rgba(255,255,255,.08);
- --sidebar-text:rgba(255,255,255,.62);
- --sidebar-text-active:#ffffff;
+ --grad-brand-soft:linear-gradient(135deg,rgba(109,40,217,.1),rgba(219,39,119,.1));
  --shadow-sm:0 2px 10px rgba(30,20,60,.06);
- --shadow-md:0 16px 40px -14px rgba(43,20,90,.24);
- --shadow-lg:0 26px 60px -20px rgba(43,20,90,.35);
- --radius:18px; --radius-sm:12px;
+ --shadow-md:0 14px 40px -12px rgba(43,20,90,.22);
+ --radius:18px;
  --ease:cubic-bezier(.22,.85,.28,1);
  color-scheme:light;
 }
 html[data-theme="dark"]{
- --bg:#0b0913; --surface:#151022; --surface-2:#1a1429; --surface-3:#231b38; --border:#2b2444;
- --text:#f4f2fb; --text-2:#b3aacf; --text-3:#867db0;
- --shadow-sm:0 2px 10px rgba(0,0,0,.4); --shadow-md:0 16px 40px -14px rgba(0,0,0,.6); --shadow-lg:0 26px 60px -20px rgba(0,0,0,.7);
+ --bg:#0e0b17; --surface:#161225; --surface-2:#1c1730; --surface-3:#241d3a; --border:#2c2545;
+ --text:#f3f1fb; --text-2:#b6aed0; --text-3:#8d84ab;
+ --shadow-sm:0 2px 10px rgba(0,0,0,.35); --shadow-md:0 14px 40px -12px rgba(0,0,0,.55);
  color-scheme:dark;
 }
 *{box-sizing:border-box;}
-html,body{height:100%;}
+html{scroll-behavior:smooth;}
 body{
  margin:0; background:var(--bg); color:var(--text);
  font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased;
- overflow:hidden;
+ overflow-x:hidden; transition:background .3s ease,color .3s ease;
 }
 h1,h2,h3,h4,.font-display{font-family:'Fraunces',serif;}
 a{color:inherit;text-decoration:none;}
 img,video{max-width:100%;display:block;}
 button{font-family:inherit;}
-::selection{background:var(--primary);color:#fff;}
-::-webkit-scrollbar{width:10px;height:10px;}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px;}
-
+.container{max-width:1240px;margin:0 auto;padding:0 24px;}
 .eyebrow{
  display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;
- font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--primary);
+ font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);
  background:rgba(109,40,217,.09);border:1px solid rgba(109,40,217,.2);
  padding:7px 14px;border-radius:999px;font-weight:700;
 }
-.section-title{font-size:clamp(24px,3.2vw,36px);font-weight:700;margin:12px 0 14px;letter-spacing:-.01em;}
-.section-sub{color:var(--text-2);font-size:15.5px;max-width:640px;}
+.section{padding:88px 0;position:relative;}
+.section-head{max-width:680px;margin:0 0 48px;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+.section-title{font-size:clamp(28px,4vw,42px);font-weight:700;margin:14px 0 16px;letter-spacing:-.01em;}
+.section-sub{color:var(--text-2);font-size:16.5px;}
+.alt-bg{background:var(--surface-2);}
 .btn{
- display:inline-flex;align-items:center;gap:9px;border-radius:12px;font-weight:700;
- font-size:14px;padding:13px 24px;cursor:pointer;border:none;transition:.25s var(--ease);white-space:nowrap;
+ display:inline-flex;align-items:center;gap:10px;border-radius:12px;font-weight:700;
+ font-size:14.5px;padding:14px 26px;cursor:pointer;border:none;transition:.25s var(--ease);white-space:nowrap;
 }
-.btn-primary{background:var(--grad-brand);color:#fff;box-shadow:0 14px 30px -10px rgba(219,39,119,.5);}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -8px rgba(219,39,119,.58);}
+.btn-primary{background:var(--grad-brand);color:#fff;box-shadow:0 14px 30px -10px rgba(219,39,119,.55);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -8px rgba(219,39,119,.6);}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);}
+.btn-ghost:hover{background:rgba(255,255,255,.22);}
 .btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text);}
 .btn-outline:hover{border-color:var(--primary);color:var(--primary);}
-.btn-ghost-light{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);}
-.btn-ghost-light:hover{background:rgba(255,255,255,.22);}
-.btn-sm{padding:9px 16px;font-size:12.5px;border-radius:9px;}
-
+.btn-sm{padding:9px 16px;font-size:13px;border-radius:9px;}
 .logo-icon{display:block;flex:none;}
 
-/* ============ APP SHELL ============ */
-#appShell{display:flex;height:100vh;width:100%;overflow:hidden;}
-
-/* --- Sidebar --- */
-#sidebar{
- width:264px;flex:none;background:var(--sidebar-bg);border-right:1px solid var(--sidebar-border);
- display:flex;flex-direction:column;position:relative;z-index:200;transition:transform .35s var(--ease);
-}
-#sidebar::before{content:'';position:absolute;inset:0;background:var(--grad-mesh);opacity:.5;pointer-events:none;}
-.sb-brand{display:flex;align-items:center;gap:12px;padding:24px 22px 20px;position:relative;z-index:1;}
-.sb-brand-mark{
- width:42px;height:42px;border-radius:13px;background:var(--grad-brand);display:flex;align-items:center;justify-content:center;
- box-shadow:0 10px 22px -6px rgba(219,39,119,.6);flex:none;
-}
-.sb-brand-text{color:#fff;font-weight:800;font-size:15.5px;line-height:1.2;}
-.sb-brand-text small{display:block;font-weight:500;font-size:10px;color:rgba(255,255,255,.5);letter-spacing:.05em;margin-top:2px;}
-.sb-live{
- margin:0 22px 18px;display:flex;align-items:center;gap:8px;font-size:11px;color:rgba(255,255,255,.6);
- background:rgba(255,255,255,.06);border:1px solid var(--sidebar-border);padding:9px 12px;border-radius:11px;position:relative;z-index:1;
-}
-.sb-live .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25);animation:pulse 1.8s infinite;flex:none;}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-.sb-nav{list-style:none;margin:6px 0 0;padding:0 14px;display:flex;flex-direction:column;gap:3px;position:relative;z-index:1;flex:1;overflow-y:auto;}
-.sb-nav a{
- display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;color:var(--sidebar-text);
- font-size:13.6px;font-weight:600;transition:.2s;position:relative;
-}
-.sb-nav a .ic{width:20px;text-align:center;font-size:14.5px;flex:none;}
-.sb-nav a .idx{margin-left:auto;font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.28);}
-.sb-nav a:hover{background:rgba(255,255,255,.06);color:#fff;}
-.sb-nav a.active{background:linear-gradient(90deg,rgba(109,40,217,.4),rgba(219,39,119,.22));color:var(--sidebar-text-active);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);}
-.sb-nav a.active .idx{color:rgba(255,255,255,.65);}
-.sb-foot{padding:16px 22px 22px;border-top:1px solid var(--sidebar-border);position:relative;z-index:1;}
-.sb-foot .who{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
-.sb-avatar-mini{width:32px;height:32px;border-radius:9px;background:var(--grad-brand);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11.5px;font-weight:800;flex:none;}
-.sb-foot .who div{font-size:11.5px;color:rgba(255,255,255,.85);font-weight:700;line-height:1.35;}
-.sb-foot .who small{display:block;color:rgba(255,255,255,.4);font-weight:500;font-size:10px;}
-.sb-theme{
- width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:10px;
- background:rgba(255,255,255,.06);border:1px solid var(--sidebar-border);color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;
-}
-.sb-theme:hover{background:rgba(255,255,255,.12);}
-#sidebarClose{display:none;}
-
-/* --- Main column --- */
-#appMain{flex:1;display:flex;flex-direction:column;min-width:0;position:relative;}
-#topbar{
- flex:none;display:flex;align-items:center;gap:16px;padding:0 28px;height:66px;background:var(--surface);
- border-bottom:1px solid var(--border);position:relative;z-index:50;
-}
-#navToggle{display:none;}
-.crumb{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text-3);font-weight:600;}
-.crumb b{color:var(--text);font-family:'Fraunces',serif;font-size:17px;font-weight:700;}
-.crumb i{font-size:10px;opacity:.5;}
-.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
-.icon-btn{
- width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);
- color:var(--text-2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;flex:none;
-}
-.icon-btn:hover{color:var(--primary);border-color:var(--primary);}
-.topbar-pill{
- display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--text-2);
- background:var(--surface-2);border:1px solid var(--border);padding:8px 13px;border-radius:999px;
-}
-.topbar-pill i{color:var(--success);font-size:8px;}
-
-/* --- Progress bar (page-load feel) --- */
-#pageProgress{position:absolute;top:0;left:0;height:2.5px;width:0;background:var(--grad-brand);z-index:60;transition:width .28s ease,opacity .25s ease;opacity:0;box-shadow:0 0 10px rgba(219,39,119,.6);}
+/* ============ PAGE PROGRESS (top loading bar) ============ */
+#pageProgress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad-brand);z-index:2100;transition:width .28s ease,opacity .25s ease;opacity:0;box-shadow:0 0 10px rgba(219,39,119,.6);}
 #pageProgress.on{opacity:1;}
 
-/* --- Page viewport --- */
-#pageViewport{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;background:var(--bg);}
-.page{display:none;padding:40px 32px 90px;max-width:1220px;margin:0 auto;}
+/* ---------- NAV ---------- */
+#topnav{
+ position:fixed;top:0;left:0;right:0;z-index:1000;
+ padding:14px 0;transition:.3s var(--ease);
+}
+#topnav .navwrap{
+ max-width:1240px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;
+ justify-content:space-between;border-radius:16px;transition:.3s var(--ease);
+}
+#topnav.scrolled .navwrap{
+ background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-md);
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:16.5px;}
+.brand-mark{
+ width:38px;height:38px;border-radius:11px;background:var(--grad-brand);
+ display:flex;align-items:center;justify-content:center;color:#fff;flex:none;
+ box-shadow:0 6px 16px -4px rgba(219,39,119,.5);
+}
+.brand small{display:block;font-weight:500;font-size:10.5px;color:var(--text-3);letter-spacing:.04em;}
+#topnav.scrolled .brand,#topnav.scrolled .navlinks a,#topnav.scrolled .navtools i{color:var(--text);}
+.navlinks{display:flex;gap:4px;align-items:center;}
+.navlinks a{
+ padding:9px 14px;border-radius:9px;font-size:13.5px;font-weight:600;color:#fff;opacity:.85;transition:.2s;cursor:pointer;
+}
+.navlinks a:hover,.navlinks a.active{opacity:1;background:rgba(109,40,217,.1);color:var(--primary);}
+#topnav.scrolled .navlinks a{color:var(--text-2);}
+#topnav.scrolled .navlinks a:hover,#topnav.scrolled .navlinks a.active{color:var(--primary);}
+.navtools{display:flex;align-items:center;gap:8px;}
+.icon-btn{
+ width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);
+ color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;flex:none;
+}
+#topnav.scrolled .icon-btn{border-color:var(--border);background:var(--surface-2);color:var(--text-2);}
+.icon-btn:hover{color:var(--primary);border-color:var(--primary);}
+#mobileToggle{display:none;}
+#mobileMenu{
+ display:none;position:fixed;inset:0 0 0 auto;width:82%;max-width:340px;background:var(--surface);
+ z-index:1100;padding:26px 22px;box-shadow:-20px 0 50px rgba(0,0,0,.25);transform:translateX(100%);
+ transition:transform .35s var(--ease);overflow-y:auto;
+}
+#mobileMenu.open{transform:translateX(0);}
+#mobileMenu a{display:block;padding:13px 6px;font-weight:700;border-bottom:1px solid var(--border);color:var(--text);cursor:pointer;}
+#mobileMenu a.active{color:var(--primary);}
+#mobileOverlay{display:none;position:fixed;inset:0;background:rgba(10,6,20,.5);z-index:1090;}
+#mobileOverlay.open{display:block;}
+@media(max-width:920px){
+ .navlinks{display:none;}
+ #mobileToggle{display:flex;}
+ #mobileMenu{display:block;}
+}
+
+/* ============ ROUTER PAGES ============ */
+.page{display:none;}
 .page.active{display:block;}
-.page.p-enter{animation:pageIn .46s var(--ease) both;}
-@keyframes pageIn{from{opacity:0;transform:translateY(16px) scale(.99);}to{opacity:1;transform:translateY(0) scale(1);}}
-.reveal-el{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease);}
+.page.p-enter{animation:pageIn .5s var(--ease) both;}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.reveal-el{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
 .reveal-el.in{opacity:1;transform:translateY(0);}
 
-.page-hero{
- border-radius:24px;padding:44px 40px;position:relative;overflow:hidden;color:#fff;margin-bottom:36px;
- background:linear-gradient(135deg,#3d2b7a 0%,#6d28d9 45%,#c026a3 100%);
-}
-.page-hero::before,.page-hero::after{content:'';position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;}
-.page-hero::before{width:340px;height:340px;background:#ec4899;opacity:.45;top:-140px;right:-80px;}
-.page-hero::after{width:300px;height:300px;background:#4338ca;opacity:.5;bottom:-140px;left:-60px;}
-.page-hero-in{position:relative;z-index:2;}
+/* plain page banner used by every non-home page */
+.page-banner{padding:158px 0 46px;}
+.page-banner .section-head{margin-bottom:0;}
 
-.appfoot{
- flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
- padding:12px 28px;font-size:11.5px;color:var(--text-3);background:var(--surface);border-top:1px solid var(--border);
+/* ---------- HERO (home only) ---------- */
+#page-home .hero{
+ position:relative;padding:168px 0 110px;background:var(--grad-hero);color:#fff;overflow:hidden;
 }
-.appfoot a{color:var(--text-2);font-weight:600;}
-.appfoot a:hover{color:var(--primary);}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;}
+.hero-blob.b1{width:520px;height:520px;background:#ec4899;top:-180px;right:-120px;animation:float1 16s ease-in-out infinite;}
+.hero-blob.b2{width:420px;height:420px;background:#4338ca;bottom:-160px;left:-100px;animation:float2 20s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,50px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-30px)}}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative;z-index:2;}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;}}
+.hero-title{font-size:clamp(32px,4.6vw,52px);font-weight:700;line-height:1.14;margin:20px 0 20px;letter-spacing:-.01em;}
+.hero-desc{font-size:17px;color:rgba(255,255,255,.85);max-width:560px;margin-bottom:32px;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;}
+.hero-chip{
+ display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+ padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:600;backdrop-filter:blur(6px);
+}
+.hero-chip i{color:#f9d976;}
+.hero-card{
+ background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:26px;
+ backdrop-filter:blur(14px);box-shadow:0 30px 60px -20px rgba(0,0,0,.4);
+}
+.hero-card-title{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;margin-bottom:18px;color:#fff;}
+.hero-card-title .dot{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.25);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.hero-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;}
+.hero-stat .num{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:11.5px;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
+.scroll-cue{
+ position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);
+ display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;z-index:2;
+}
+.scroll-cue i{animation:bob 1.8s infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
-/* ============ GENERIC BLOCKS (reused across pages) ============ */
-.grid{display:grid;gap:20px;}
+/* ---------- SOURCE STRIP ---------- */
+.source-strip{
+ background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+ padding:22px 0;overflow:hidden;
+}
+.strip-track{display:flex;gap:46px;align-items:center;width:max-content;animation:marquee 26s linear infinite;}
+.strip-track span{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text-3);font-size:14.5px;white-space:nowrap;}
+.strip-track i{color:var(--primary);font-size:16px;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- CARDS / GRIDS ---------- */
+.grid{display:grid;gap:22px;}
 .grid-2{grid-template-columns:repeat(2,1fr);}
 .grid-3{grid-template-columns:repeat(3,1fr);}
 .grid-4{grid-template-columns:repeat(4,1fr);}
 .grid-5{grid-template-columns:repeat(5,1fr);}
-@media(max-width:1100px){.grid-4{grid-template-columns:repeat(2,1fr);}.grid-5{grid-template-columns:repeat(3,1fr);}}
-@media(max-width:760px){.grid-2,.grid-3,.grid-4,.grid-5{grid-template-columns:1fr;}}
+@media(max-width:980px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr);}.grid-5{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:620px){.grid-2,.grid-3,.grid-4,.grid-5{grid-template-columns:1fr;}}
 
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);transition:.3s var(--ease);}
-.card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
-.card-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px;}
-.card h4{font-size:16px;margin:0 0 8px;font-weight:700;}
-.card p{color:var(--text-2);font-size:13.6px;margin:0;}
-
-.section-block{margin-bottom:44px;}
-.section-block-head{margin-bottom:22px;}
-.section-block-head .eyebrow{margin-bottom:10px;}
-.section-block-head h3{font-size:21px;margin:0 0 6px;font-weight:700;}
-.section-block-head p{color:var(--text-2);font-size:14px;margin:0;max-width:620px;}
-
-/* segmented tabs (in-page sub-pages) */
-.segtabs{display:inline-flex;gap:4px;background:var(--surface-2);border:1px solid var(--border);padding:4px;border-radius:12px;margin-bottom:28px;}
-.segtabs button{
- border:none;background:transparent;padding:9px 18px;border-radius:9px;font-size:13px;font-weight:700;color:var(--text-2);
- cursor:pointer;transition:.2s;
+.card{
+ background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;
+ box-shadow:var(--shadow-sm);transition:.3s var(--ease);
 }
+.card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
+.card-icon{
+ width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+ font-size:19px;margin-bottom:16px;
+}
+.card h4{font-size:16.5px;margin:0 0 8px;font-weight:700;}
+.card p{color:var(--text-2);font-size:14px;margin:0;}
+
+/* numbered task list */
+.tasklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
+.tasklist li{
+ display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);
+ border-radius:14px;padding:16px 18px;font-size:14.5px;color:var(--text-2);
+}
+.tasklist b{flex:none;width:30px;height:30px;border-radius:9px;background:var(--surface-2);color:var(--primary);
+ display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;}
+
+/* novelty checklist */
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;}
+.checklist li{display:flex;gap:12px;font-size:14.5px;color:var(--text-2);line-height:1.55;}
+.checklist i{flex:none;margin-top:3px;color:var(--success);}
+
+/* methodology steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step;}
+@media(max-width:920px){.steps{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.steps{grid-template-columns:1fr;}}
+.step{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px 20px;}
+.step::before{
+ counter-increment:step;content:counter(step);position:absolute;top:-14px;left:20px;width:30px;height:30px;
+ border-radius:50%;background:var(--grad-brand);color:#fff;display:flex;align-items:center;justify-content:center;
+ font-weight:800;font-size:13px;box-shadow:0 6px 14px -4px rgba(219,39,119,.5);
+}
+.step h4{margin:10px 0 8px;font-size:15px;}
+.step p{font-size:13.3px;color:var(--text-2);margin:0;}
+
+/* taxonomy pills */
+.taxo{display:flex;flex-wrap:wrap;gap:10px;}
+.taxo span{
+ padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:700;border:1px solid var(--border);
+ background:var(--surface-2);color:var(--text-2);
+}
+
+/* segmented sub-tabs inside a page (e.g. Tadqiqot) */
+.segtabs{display:inline-flex;gap:4px;background:var(--surface-2);border:1px solid var(--border);padding:4px;border-radius:12px;margin-bottom:32px;}
+.segtabs button{border:none;background:transparent;padding:10px 20px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--text-2);cursor:pointer;transition:.2s;}
 .segtabs button.active{background:var(--surface);color:var(--primary);box-shadow:var(--shadow-sm);}
 .subpage{display:none;}
 .subpage.active{display:block;animation:pageIn .4s var(--ease) both;}
 
-.tasklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
-.tasklist li{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px 17px;font-size:14px;color:var(--text-2);}
-.tasklist b{flex:none;width:28px;height:28px;border-radius:9px;background:var(--surface-2);color:var(--primary);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;}
-
-.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
-.checklist li{display:flex;gap:11px;font-size:14px;color:var(--text-2);line-height:1.55;}
-.checklist i{flex:none;margin-top:3px;color:var(--success);}
-
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step;}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:560px){.steps{grid-template-columns:1fr;}}
-.step{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px;}
-.step::before{counter-increment:step;content:counter(step);position:absolute;top:-13px;left:18px;width:28px;height:28px;border-radius:50%;background:var(--grad-brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;box-shadow:0 6px 14px -4px rgba(219,39,119,.5);}
-.step h4{margin:8px 0 7px;font-size:14.5px;}
-.step p{font-size:12.8px;color:var(--text-2);margin:0;}
-
-.taxo{display:flex;flex-wrap:wrap;gap:9px;}
-.taxo span{padding:8px 13px;border-radius:10px;font-size:12px;font-weight:700;border:1px solid var(--border);background:var(--surface-2);color:var(--text-2);}
-
-.timeline{position:relative;padding-left:32px;}
-.timeline::before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--primary),var(--accent));}
-.tl-item{position:relative;margin-bottom:30px;}
-.tl-item:last-child{margin-bottom:0;}
-.tl-item::before{content:'';position:absolute;left:-27px;top:3px;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--primary);}
-.tl-item h4{margin:0 0 5px;font-size:15.5px;}
-.tl-item .pages{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-3);}
-.tl-item ul{margin:9px 0 0;padding-left:17px;color:var(--text-2);font-size:13.3px;line-height:1.65;}
-.tl-item p{color:var(--text-2);font-size:13.3px;margin:8px 0 0;}
-
-/* home hub cards */
-.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+/* home quick-links grid */
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 @media(max-width:900px){.hub-grid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:560px){.hub-grid{grid-template-columns:1fr;}}
 .hub-card{
- background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;cursor:pointer;
- transition:.3s var(--ease);position:relative;overflow:hidden;text-align:left;
+ background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;cursor:pointer;
+ transition:.3s var(--ease);position:relative;overflow:hidden;text-align:left;width:100%;
 }
 .hub-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:transparent;}
-.hub-card .hc-icon{width:44px;height:44px;border-radius:12px;background:var(--grad-brand-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:14px;}
-.hub-card h4{margin:0 0 6px;font-size:15px;}
-.hub-card p{margin:0;color:var(--text-2);font-size:12.8px;}
-.hub-card .hc-go{position:absolute;top:20px;right:20px;color:var(--text-3);font-size:12px;transition:.25s;}
+.hub-card .hc-icon{width:46px;height:46px;border-radius:12px;background:var(--grad-brand-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:15px;}
+.hub-card h4{margin:0 0 6px;font-size:15.5px;}
+.hub-card p{margin:0;color:var(--text-2);font-size:13px;}
+.hub-card .hc-go{position:absolute;top:22px;right:22px;color:var(--text-3);font-size:12px;transition:.25s;}
 .hub-card:hover .hc-go{color:var(--primary);transform:translate(2px,-2px);}
-.hero-meta-mini{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px;}
-.hero-chip{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:8px 13px;border-radius:999px;font-size:12px;font-weight:600;}
-.hero-chip i{color:#f9d976;}
-.hero-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;}
-@media(max-width:760px){.hero-stats-row{grid-template-columns:repeat(2,1fr);}}
-.hero-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px;}
-.hero-stat .num{font-family:'Space Mono',monospace;font-size:25px;font-weight:700;}
-.hero-stat .lbl{font-size:11px;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
 
-.source-strip{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 0;overflow:hidden;margin-bottom:36px;}
-.strip-track{display:flex;gap:40px;align-items:center;width:max-content;animation:marquee 26s linear infinite;}
-.strip-track span{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--text-3);font-size:13.5px;white-space:nowrap;padding:0 4px;}
-.strip-track i{color:var(--primary);font-size:15px;}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* methodology steps */
+.timeline{position:relative;padding-left:36px;}
+.timeline::before{content:'';position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--primary),var(--accent));}
+.tl-item{position:relative;margin-bottom:34px;}
+.tl-item:last-child{margin-bottom:0;}
+.tl-item::before{content:'';position:absolute;left:-30px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--primary);}
+.tl-item h4{margin:0 0 6px;font-size:16.5px;}
+.tl-item .pages{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--text-3);}
+.tl-item ul{margin:10px 0 0;padding-left:18px;color:var(--text-2);font-size:13.8px;line-height:1.7;}
+.tl-item p{color:var(--text-2);font-size:13.8px;margin:8px 0 0;}
 
-/* feed */
-.feed-toolbar{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:24px;align-items:center;}
-.input,.select{border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:11px;padding:11px 14px;font-size:13.6px;font-family:inherit;outline:none;transition:.2s;}
+/* ---------- FEED ---------- */
+.feed-toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;align-items:center;}
+.input,.select{
+ border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:11px;
+ padding:12px 15px;font-size:14px;font-family:inherit;outline:none;transition:.2s;
+}
 .input:focus,.select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(109,40,217,.15);}
-.input{flex:1;min-width:210px;}
-.feed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;}
-.post-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:.3s var(--ease);}
+.input{flex:1;min-width:220px;}
+.feed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;}
+.post-card{
+ background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;
+ box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:.3s var(--ease);
+}
 .post-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
 .post-media{width:100%;background:#000;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden;}
 .post-media video,.post-media img{width:100%;height:100%;object-fit:cover;}
-.post-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:11px;flex:1;}
+.post-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1;}
 .post-top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
-.src-badge{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;padding:6px 10px;border-radius:8px;background:var(--surface-2);color:var(--text-2);}
-.post-date{font-size:10.5px;color:var(--text-3);font-family:'Space Mono',monospace;}
-.post-text{font-size:13.6px;color:var(--text);line-height:1.6;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;}
-.post-tags{display:flex;flex-wrap:wrap;gap:6px;}
-.tag{font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:7px;letter-spacing:.02em;}
+.src-badge{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:8px;background:var(--surface-2);color:var(--text-2);}
+.post-date{font-size:11px;color:var(--text-3);font-family:'Space Mono',monospace;}
+.post-text{font-size:14px;color:var(--text);line-height:1.6;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;}
+.post-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.tag{font-size:11px;font-weight:800;padding:5px 10px;border-radius:7px;letter-spacing:.02em;}
 .tag-danger{background:rgba(224,48,74,.12);color:var(--danger);}
 .tag-success{background:rgba(15,157,112,.12);color:var(--success);}
 .tag-warning{background:rgba(209,138,26,.12);color:var(--warning);}
 .tag-info{background:rgba(14,165,201,.12);color:var(--info);}
 .tag-gray{background:var(--surface-2);color:var(--text-3);}
-.post-foot{display:flex;gap:10px;margin-top:auto;padding-top:4px;}
-.link-btn{font-size:12px;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:6px;cursor:pointer;}
+.post-foot{display:flex;gap:10px;margin-top:auto;padding-top:6px;}
+.link-btn{font-size:12.5px;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:6px;cursor:pointer;}
 .link-btn:hover{text-decoration:underline;}
-.empty-state{text-align:center;padding:54px 22px;border:1.5px dashed var(--border);border-radius:18px;color:var(--text-2);background:var(--surface);}
-.empty-state i{font-size:32px;color:var(--primary);margin-bottom:12px;display:block;}
-.pagination{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:28px;}
-.pagination span{font-family:'Space Mono',monospace;font-size:12.5px;color:var(--text-2);}
+.empty-state{
+ text-align:center;padding:60px 24px;border:1.5px dashed var(--border);border-radius:18px;color:var(--text-2);
+ background:var(--surface);
+}
+.empty-state i{font-size:34px;color:var(--primary);margin-bottom:14px;display:block;}
+.pagination{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:32px;}
+.pagination span{font-family:'Space Mono',monospace;font-size:13px;color:var(--text-2);}
 .skeleton{background:linear-gradient(90deg,var(--surface-2) 25%,var(--border) 37%,var(--surface-2) 63%);background-size:400% 100%;animation:sk 1.4s ease infinite;border-radius:14px;}
 @keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
 
-/* stats */
-.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm);}
-.stat-card .lbl{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:6px;}
-.stat-card .val{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;}
-.stat-ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none;}
-.chart-panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm);}
-.chart-panel h4{margin:0 0 16px;font-size:14.5px;display:flex;align-items:center;gap:9px;}
-.chart-box{position:relative;height:260px;width:100%;}
-.chart-box.tall{height:310px;}
+/* ---------- STATS ---------- */
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm);}
+.stat-card .lbl{font-size:11.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:6px;}
+.stat-card .val{font-family:'Space Mono',monospace;font-size:28px;font-weight:700;}
+.stat-ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;}
+.chart-panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:var(--shadow-sm);}
+.chart-panel h4{margin:0 0 18px;font-size:15px;display:flex;align-items:center;gap:9px;}
+.chart-box{position:relative;height:270px;width:100%;}
+.chart-box.tall{height:320px;}
 
-/* table */
+/* ---------- TABLE ---------- */
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--surface);}
-table{width:100%;border-collapse:collapse;font-size:13px;}
-th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle;}
-th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);background:var(--surface-2);font-weight:800;}
+table{width:100%;border-collapse:collapse;font-size:13.3px;}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle;}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);background:var(--surface-2);font-weight:800;}
 tbody tr:hover{background:var(--surface-2);}
 tbody tr{cursor:pointer;}
-.row-icon{width:30px;height:30px;border-radius:9px;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;color:var(--text-2);background:var(--surface);}
+.row-icon{width:32px;height:32px;border-radius:9px;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;color:var(--text-2);background:var(--surface);}
 .row-icon:hover{color:var(--primary);border-color:var(--primary);}
 
-/* author */
-.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;text-align:center;box-shadow:var(--shadow-sm);}
-.avatar{width:82px;height:82px;border-radius:50%;background:var(--grad-brand);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:27px;font-weight:800;font-family:'Fraunces',serif;box-shadow:0 12px 26px -8px rgba(219,39,119,.5);}
-.profile-card h4{margin:0 0 4px;font-size:16.5px;}
-.profile-card .role{color:var(--primary);font-weight:700;font-size:12.5px;margin-bottom:9px;}
-.profile-card p{color:var(--text-2);font-size:13px;}
-.cite-box{background:var(--surface-2);border:1px dashed var(--border);border-radius:14px;padding:19px 21px;font-family:'Space Mono',monospace;font-size:12.3px;color:var(--text-2);line-height:1.8;}
+/* ---------- AUTHOR ---------- */
+.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px;text-align:center;box-shadow:var(--shadow-sm);}
+.avatar{
+ width:88px;height:88px;border-radius:50%;background:var(--grad-brand);margin:0 auto 18px;
+ display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:800;font-family:'Fraunces',serif;
+ box-shadow:0 12px 26px -8px rgba(219,39,119,.5);
+}
+.profile-card h4{margin:0 0 4px;font-size:17.5px;}
+.profile-card .role{color:var(--primary);font-weight:700;font-size:13px;margin-bottom:10px;}
+.profile-card p{color:var(--text-2);font-size:13.3px;}
+.cite-box{
+ background:var(--surface-2);border:1px dashed var(--border);border-radius:14px;padding:20px 22px;
+ font-family:'Space Mono',monospace;font-size:12.6px;color:var(--text-2);line-height:1.8;position:relative;
+}
 
-/* modal */
+/* ---------- FOOTER ---------- */
+footer{background:#150f26;color:#cfc8e6;padding:70px 0 30px;margin-top:20px;}
+footer .container{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;}
+@media(max-width:760px){footer .container{grid-template-columns:1fr;gap:34px;}}
+footer h5{color:#fff;font-size:14px;margin:0 0 16px;text-transform:uppercase;letter-spacing:.06em;}
+footer p{font-size:13.5px;color:#a99fc9;line-height:1.8;}
+footer a{font-size:13.5px;color:#cfc8e6;display:block;margin-bottom:10px;transition:.2s;cursor:pointer;}
+footer a:hover{color:#fff;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.3px;color:#8b81a8;}
+
+/* ---------- MODAL ---------- */
 .modal-overlay{position:fixed;inset:0;background:rgba(10,6,22,.62);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);}
 .modal-overlay.active{display:flex;}
-.modal-box{background:var(--surface);border-radius:20px;max-width:620px;width:100%;max-height:85vh;overflow-y:auto;padding:0;box-shadow:0 40px 80px -20px rgba(0,0,0,.5);}
-.modal-head{display:flex;justify-content:space-between;align-items:center;padding:19px 22px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);}
-.modal-head h3{margin:0;font-size:15px;display:flex;align-items:center;gap:9px;}
-.modal-body{padding:20px 22px 26px;}
-.detail-row{border-bottom:1px dashed var(--border);padding:11px 0;}
+.modal-box{background:var(--surface);border-radius:20px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:0;box-shadow:0 40px 80px -20px rgba(0,0,0,.5);}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);}
+.modal-head h3{margin:0;font-size:16px;display:flex;align-items:center;gap:9px;}
+.modal-body{padding:22px 24px 28px;}
+.detail-row{border-bottom:1px dashed var(--border);padding:12px 0;}
 .detail-row:last-child{border-bottom:none;}
-.detail-k{font-size:10.5px;color:var(--primary);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;display:block;}
-.detail-v{font-size:13.6px;line-height:1.6;white-space:pre-wrap;}
+.detail-k{font-size:11px;color:var(--primary);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;display:block;}
+.detail-v{font-size:14px;line-height:1.6;white-space:pre-wrap;}
 
+/* ---------- MISC ---------- */
+#backToTop{
+ position:fixed;bottom:26px;right:26px;width:48px;height:48px;border-radius:50%;background:var(--grad-brand);
+ color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 28px -8px rgba(219,39,119,.55);
+ cursor:pointer;z-index:900;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s;border:none;
+}
+#backToTop.show{opacity:1;pointer-events:auto;transform:translateY(0);}
 .toast-container{position:fixed;top:20px;right:20px;z-index:3000;display:flex;flex-direction:column;gap:10px;}
-.toast{background:var(--surface);color:var(--text);padding:14px 19px;border-radius:12px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:11px;border:1px solid var(--border);font-weight:600;font-size:13px;max-width:320px;animation:toastIn .25s ease;}
+.toast{background:var(--surface);color:var(--text);padding:15px 20px;border-radius:12px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:12px;border-left:4px solid var(--success);border:1px solid var(--border);font-weight:600;font-size:13.5px;max-width:320px;animation:toastIn .25s ease;}
 @keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
-
-#mobileOverlay{display:none;position:fixed;inset:0;background:rgba(8,5,18,.55);z-index:190;}
-#mobileOverlay.open{display:block;}
-
-/* --- Responsive: sidebar becomes drawer --- */
-@media(max-width:980px){
- #sidebar{position:fixed;top:0;bottom:0;left:0;transform:translateX(-100%);box-shadow:0 0 60px rgba(0,0,0,.4);}
- #sidebar.open{transform:translateX(0);}
- #sidebarClose{display:flex;position:absolute;top:18px;right:16px;}
- #navToggle{display:flex;}
- .page{padding:28px 18px 70px;}
- #topbar{padding:0 16px;}
- .crumb b{font-size:15px;}
-}
-@media(max-width:600px){
- .hero-stats-row{grid-template-columns:1fr 1fr;}
- .page-hero{padding:30px 22px;}
-}
+::selection{background:var(--primary);color:#fff;}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px;}
 </style>
 </head>
 <body>
@@ -375,76 +407,83 @@ tbody tr{cursor:pointer;}
  </symbol>
 </svg>
 
+<div id="pageProgress"></div>
 <div class="toast-container" id="toastContainer"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="topnav">
+ <div class="navwrap">
+ <a class="brand" data-nav="home">
+ <span class="brand-mark"><svg class="logo-icon" width="20" height="20"><use href="#logo-mark"></use></svg></span>
+ <span>GenderDiskurs.uz<small>Sotsiopragmatik tahlil platformasi</small></span>
+ </a>
+ <div class="navlinks" id="navlinks">
+ <a data-nav="home">Bosh sahifa</a>
+ <a data-nav="tadqiqot">Tadqiqot</a>
+ <a data-nav="metodologiya">Metodologiya</a>
+ <a data-nav="tahlil">Media tahlil</a>
+ <a data-nav="statistika">Statistika</a>
+ <a data-nav="korpus">Korpus</a>
+ <a data-nav="muallif">Muallif</a>
+ </div>
+ <div class="navtools">
+ <button class="icon-btn" id="themeToggle" title="Rejimni almashtirish"><i class="fas fa-moon"></i></button>
+ <button class="icon-btn" id="mobileToggle"><i class="fas fa-bars"></i></button>
+ </div>
+ </div>
+</nav>
 <div id="mobileOverlay"></div>
-
-<div id="appShell">
-
- <!-- ============ SIDEBAR ============ -->
- <aside id="sidebar">
- <button class="icon-btn" id="sidebarClose" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff;"><i class="fas fa-times"></i></button>
- <div class="sb-brand">
- <div class="sb-brand-mark"><svg class="logo-icon" width="24" height="24"><use href="#logo-mark"></use></svg></div>
- <div class="sb-brand-text">GenderDiskurs.uz<small>Sotsiopragmatik tahlil platformasi</small></div>
+<div id="mobileMenu">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+ <strong>Menyu</strong>
+ <button class="icon-btn" id="mobileClose" style="border-color:var(--border);color:var(--text);"><i class="fas fa-times"></i></button>
  </div>
- <div class="sb-live"><span class="dot"></span> Jonli korpus faol — real vaqt rejimida</div>
- <ul class="sb-nav" id="sbNav">
- <li><a href="#/home" data-page="home"><span class="ic"><i class="fas fa-house"></i></span> Bosh sahifa <span class="idx">01</span></a></li>
- <li><a href="#/tadqiqot" data-page="tadqiqot"><span class="ic"><i class="fas fa-book-open"></i></span> Tadqiqot <span class="idx">02</span></a></li>
- <li><a href="#/metodologiya" data-page="metodologiya"><span class="ic"><i class="fas fa-flask"></i></span> Metodologiya <span class="idx">03</span></a></li>
- <li><a href="#/tahlil" data-page="tahlil"><span class="ic"><i class="fas fa-satellite-dish"></i></span> Media tahlil <span class="idx">04</span></a></li>
- <li><a href="#/statistika" data-page="statistika"><span class="ic"><i class="fas fa-chart-line"></i></span> Statistika <span class="idx">05</span></a></li>
- <li><a href="#/korpus" data-page="korpus"><span class="ic"><i class="fas fa-database"></i></span> Korpus <span class="idx">06</span></a></li>
- <li><a href="#/muallif" data-page="muallif"><span class="ic"><i class="fas fa-user-graduate"></i></span> Muallif <span class="idx">07</span></a></li>
- </ul>
- <div class="sb-foot">
- <div class="who">
- <div class="sb-avatar-mini">ZN</div>
- <div>Zaripboyeva N.<small>PhD izlanuvchi</small></div>
- </div>
- <button class="sb-theme" id="themeToggle"><i class="fas fa-moon"></i> <span>Tungi rejim</span></button>
- </div>
- </aside>
+ <a data-nav="home">Bosh sahifa</a>
+ <a data-nav="tadqiqot">Tadqiqot</a>
+ <a data-nav="metodologiya">Metodologiya</a>
+ <a data-nav="tahlil">Media tahlil</a>
+ <a data-nav="statistika">Statistika</a>
+ <a data-nav="korpus">Korpus</a>
+ <a data-nav="muallif">Muallif</a>
+</div>
 
- <!-- ============ MAIN COLUMN ============ -->
- <div id="appMain">
- <div id="pageProgress"></div>
- <header id="topbar">
- <button class="icon-btn" id="navToggle"><i class="fas fa-bars"></i></button>
- <div class="crumb">GenderDiskurs <i class="fas fa-chevron-right"></i> <b id="crumbTitle">Bosh sahifa</b></div>
- <div class="topbar-right">
- <span class="topbar-pill"><i class="fas fa-circle"></i> API: /api/discourses</span>
- <button class="icon-btn" id="backToTop" title="Sahifa boshiga"><i class="fas fa-arrow-up"></i></button>
- </div>
- </header>
+<main id="pageRoot">
 
- <main id="pageViewport">
+<!-- ============ PAGE: HOME ============ -->
+<section class="page" id="page-home" data-title="Bosh sahifa">
 
- <!-- ============ PAGE: HOME ============ -->
- <section class="page" id="page-home" data-title="Bosh sahifa">
- <div class="page-hero">
- <div class="page-hero-in">
- <span class="eyebrow" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;"><i class="fas fa-graduation-cap"></i> PhD dissertatsiya &middot; 10.00.11 — Amaliy va kompyuter lingvistikasi</span>
- <h1 class="section-title" style="color:#fff;font-size:clamp(28px,3.6vw,42px);max-width:760px;">Media diskursdagi gender stereotiplarning sotsiopragmatik xususiyatlari</h1>
- <p style="color:rgba(255,255,255,.86);max-width:600px;font-size:15.5px;">Ijtimoiy tarmoqlardagi media statuslar va postlar tahlili asosida gender stereotiplarning lisoniy, pragmatik va sotsiopragmatik voqelanishini o‘rganuvchi ilmiy-tahliliy platforma.</p>
- <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
- <a href="#/tahlil" class="btn btn-primary" data-nav="tahlil"><i class="fas fa-satellite-dish"></i> Jonli tahlilni ko‘rish</a>
- <a href="#/tadqiqot" class="btn btn-ghost-light" data-nav="tadqiqot"><i class="fas fa-book-open"></i> Tadqiqot haqida</a>
+ <header class="hero">
+ <div class="hero-blob b1"></div>
+ <div class="hero-blob b2"></div>
+ <div class="container hero-grid">
+ <div>
+ <span class="eyebrow"><i class="fas fa-graduation-cap"></i> PhD dissertatsiya &middot; 10.00.11 — Amaliy va kompyuter lingvistikasi</span>
+ <h1 class="hero-title">Media diskursdagi <em style="font-style:normal;background:linear-gradient(90deg,#fbcfe8,#f9d976);-webkit-background-clip:text;background-clip:text;color:transparent;">gender stereotiplar</em>ning sotsiopragmatik xususiyatlari</h1>
+ <p class="hero-desc">Ijtimoiy tarmoqlardagi media statuslar va postlar tahlili asosida gender stereotiplarning lisoniy, pragmatik va sotsiopragmatik voqelanishini o‘rganuvchi ilmiy-tahliliy platforma. Tizim jonli media oqimini yig‘adi, sun’iy intellekt yordamida sotsiopragmatik jihatdan tahlil qiladi va natijalarni vizuallashtiradi.</p>
+ <div class="hero-cta">
+ <a class="btn btn-primary" data-nav="tahlil"><i class="fas fa-satellite-dish"></i> Jonli media tahlilini ko‘rish</a>
+ <a class="btn btn-ghost" data-nav="tadqiqot"><i class="fas fa-book-open"></i> Tadqiqot haqida</a>
  </div>
- <div class="hero-meta-mini">
+ <div class="hero-meta">
  <span class="hero-chip"><i class="fas fa-user-graduate"></i> Zaripboyeva Nafosat Maratovna</span>
  <span class="hero-chip"><i class="fas fa-chalkboard-teacher"></i> Ilmiy rahbar: R.R. Sayfullayeva</span>
- <span class="hero-chip"><i class="fas fa-landmark"></i> O‘zMU</span>
+ <span class="hero-chip"><i class="fas fa-landmark"></i> Mirzo Ulug‘bek nomidagi O‘zbekiston Milliy universiteti</span>
  <span class="hero-chip"><i class="fas fa-calendar"></i> Toshkent — 2026</span>
  </div>
- <div class="hero-stats-row">
+ </div>
+ <div class="hero-card">
+ <div class="hero-card-title"><span class="dot"></span> Jonli korpus holati</div>
+ <div class="hero-stats">
  <div class="hero-stat"><div class="num" id="heroTotal">0</div><div class="lbl">Tahlil qilingan matn</div></div>
  <div class="hero-stat"><div class="num" id="heroStereo">0</div><div class="lbl">Stereotip aniqlandi</div></div>
  <div class="hero-stat"><div class="num" id="heroRegions">0</div><div class="lbl">Hudud qamrovi</div></div>
  <div class="hero-stat"><div class="num" id="heroConf">0%</div><div class="lbl">O‘rtacha aniqlik</div></div>
  </div>
+ <p style="font-size:12px;color:rgba(255,255,255,.65);margin:18px 2px 0;">Ma’lumotlar <code>/api/discourses</code> bazasidan real vaqt rejimida olinadi.</p>
  </div>
  </div>
+ <div class="scroll-cue"><span>PASTGA SURING</span><i class="fas fa-chevron-down"></i></div>
+ </header>
 
  <div class="source-strip">
  <div class="strip-track" id="stripTrack">
@@ -460,15 +499,16 @@ tbody tr{cursor:pointer;}
  </div>
  </div>
 
- <div class="section-block">
- <div class="section-block-head reveal-el">
+ <section class="section">
+ <div class="container">
+ <div class="section-head center reveal-el">
  <span class="eyebrow"><i class="fas fa-grip"></i> Bo‘limlar</span>
- <h3>Platformani boshqaring</h3>
- <p>Har bir bo‘lim mustaqil sahifa sifatida ochiladi — pastdagi kartalardan birini tanlang.</p>
+ <h2 class="section-title">Platformani o‘rganing</h2>
+ <p class="section-sub" style="margin:0 auto;">Har bir bo‘lim mustaqil sahifa sifatida ochiladi — quyidagi kartalardan birini tanlang.</p>
  </div>
  <div class="hub-grid">
  <button class="hub-card reveal-el" data-nav="tadqiqot"><i class="fas fa-arrow-up-right hc-go"></i><div class="hc-icon"><i class="fas fa-book-open"></i></div><h4>Tadqiqot</h4><p>Maqsad, vazifalar, ilmiy yangilik va dissertatsiya tuzilishi.</p></button>
- <button class="hub-card reveal-el" data-nav="metodologiya"><i class="fas fa-arrow-up-right hc-go"></i><div class="hc-icon"><i class="fas fa-flask"></i></div><h4>Metodologiya</h4><p>Matndan sotsiopragmatik xulosagacha bo‘lgan 4 bosqichli tahlil.</p></button>
+ <button class="hub-card reveal-el" data-nav="metodologiya"><i class="fas fa-arrow-up-right hc-go"></i><div class="hc-icon"><i class="fas fa-flask"></i></div><h4>Metodologiya</h4><p>Matndan sotsiopragmatik xulosagacha bo‘lgan to‘rt bosqichli tahlil.</p></button>
  <button class="hub-card reveal-el" data-nav="tahlil"><i class="fas fa-arrow-up-right hc-go"></i><div class="hc-icon"><i class="fas fa-satellite-dish"></i></div><h4>Media tahlil</h4><p>Jonli media diskurs lentasi — video va rasmlar bilan.</p></button>
  <button class="hub-card reveal-el" data-nav="statistika"><i class="fas fa-arrow-up-right hc-go"></i><div class="hc-icon"><i class="fas fa-chart-line"></i></div><h4>Statistika</h4><p>Dinamik grafiklar, sentiment va hududiy taqsimot.</p></button>
  <button class="hub-card reveal-el" data-nav="korpus"><i class="fas fa-arrow-up-right hc-go"></i><div class="hc-icon"><i class="fas fa-database"></i></div><h4>Korpus</h4><p>To‘liq jadval — qidiruv, filtr va CSV/Excel/PDF eksport.</p></button>
@@ -476,15 +516,19 @@ tbody tr{cursor:pointer;}
  </div>
  </div>
  </section>
+</section>
 
- <!-- ============ PAGE: TADQIQOT ============ -->
- <section class="page" id="page-tadqiqot" data-title="Tadqiqot">
- <div class="section-block-head reveal-el">
+<!-- ============ PAGE: TADQIQOT ============ -->
+<section class="page" id="page-tadqiqot" data-title="Tadqiqot">
+ <div class="page-banner container">
+ <div class="section-head reveal-el">
  <span class="eyebrow"><i class="fas fa-info-circle"></i> Kirish</span>
  <h2 class="section-title">Tadqiqot haqida</h2>
  <p class="section-sub">Jahon tilshunosligida media diskurs murakkab kommunikativ hodisa sifatida talqin etilib, unda gender stereotiplarning shakllanishi va tarqalishi til, madaniyat hamda ijtimoiy munosabatlar kesishuvida tadqiq etilmoqda. O‘zbek tilshunosligida media matnlar asosida gender stereotiplarning sotsiopragmatik xususiyatlari shu kungacha maxsus o‘rganilmagan — mazkur tadqiqot ushbu bo‘shliqni to‘ldirishga qaratilgan.</p>
  </div>
+ </div>
 
+ <div class="container" style="padding-bottom:88px;">
  <div class="segtabs" id="tadqiqotTabs">
  <button class="active" data-sub="umumiy">Umumiy</button>
  <button data-sub="yangilik">Ilmiy yangilik</button>
@@ -492,7 +536,7 @@ tbody tr{cursor:pointer;}
  </div>
 
  <div class="subpage active" id="sub-umumiy">
- <div class="grid grid-4" style="margin-bottom:32px;">
+ <div class="grid grid-4" style="margin-bottom:40px;">
  <div class="card reveal-el"><div class="card-icon" style="background:rgba(109,40,217,.12);color:var(--primary);"><i class="fas fa-bullseye"></i></div><h4>Maqsad</h4><p>Media diskursdagi gender stereotiplarning sotsiopragmatik xususiyatlarini media statuslar va media postlar misolida ochib berish.</p></div>
  <div class="card reveal-el"><div class="card-icon" style="background:rgba(219,39,119,.12);color:var(--accent);"><i class="fas fa-shapes"></i></div><h4>Obyekt</h4><p>Ijtimoiy tarmoqlarda e’lon qilingan status hamda postlar ko‘rinishidagi media matnlar.</p></div>
  <div class="card reveal-el"><div class="card-icon" style="background:rgba(14,165,201,.12);color:var(--info);"><i class="fas fa-layer-group"></i></div><h4>Predmet</h4><p>Gender stereotiplar hamda ularda pragmatik va sotsiopragmatik xususiyatlarning mazmuni, shakli, vositalari.</p></div>
@@ -501,7 +545,7 @@ tbody tr{cursor:pointer;}
 
  <div class="grid grid-2" style="align-items:start;">
  <div class="reveal-el">
- <h3 style="font-size:18px;margin-bottom:14px;"><i class="fas fa-list-check" style="color:var(--primary);margin-right:8px;"></i>Tadqiqot vazifalari</h3>
+ <h3 style="font-size:19px;margin-bottom:16px;"><i class="fas fa-list-check" style="color:var(--primary);margin-right:8px;"></i>Tadqiqot vazifalari</h3>
  <ul class="tasklist">
  <li><b>01</b>media diskurs va gender stereotiplarning nazariy asoslarini ilmiy adabiyotlar asosida o‘rganish;</li>
  <li><b>02</b>ijtimoiy media postlaridagi statuslar asosida gender stereotiplarning lisoniy, pragmatik va sotsiopragmatik xususiyatlarini ochib berish;</li>
@@ -511,11 +555,11 @@ tbody tr{cursor:pointer;}
  </ul>
  </div>
  <div class="reveal-el">
- <h3 style="font-size:18px;margin-bottom:14px;"><i class="fas fa-scale-balanced" style="color:var(--primary);margin-right:8px;"></i>Dolzarblik</h3>
- <p style="color:var(--text-2);font-size:14px;line-height:1.85;">Ijtimoiy tarmoqlarning keng ommalashuvi, axborot almashuv jarayonlarining jadallashuvi hamda ommaviy kommunikatsiyaning yangi shakllari paydo bo‘lishi natijasida media matnlarning lingvistik xususiyatlarini tahlil qilish o‘zbek tilshunosligining dolzarb yo‘nalishlaridan biriga aylanmoqda. Tadqiqot obyekti bo‘lgan gender stereotiplarning sotsiopragmatik xarakter-xususiyatlari media matnlar asosida shu kungacha maxsus o‘rganilmagan bo‘lib, bu tadqiqot mavzusining dolzarbligini belgilaydi.</p>
- <div style="margin-top:16px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:17px 19px;">
- <div class="detail-k" style="margin-bottom:7px;">Kafedra va yo‘nalish</div>
- <p style="margin:0;font-size:13.2px;color:var(--text-2);">Mirzo Ulug‘bek nomidagi O‘zbekiston Milliy universiteti, Kompyuter lingvistikasi va amaliy tilshunoslik kafedrasi &middot; “Korpus lingvistikasi. Kompyuter leksikografiyasi. Ontologiya va semantik texnologiyalar” yo‘nalishi.</p>
+ <h3 style="font-size:19px;margin-bottom:16px;"><i class="fas fa-scale-balanced" style="color:var(--primary);margin-right:8px;"></i>Dolzarblik</h3>
+ <p style="color:var(--text-2);font-size:14.5px;line-height:1.85;">Ijtimoiy tarmoqlarning keng ommalashuvi, axborot almashuv jarayonlarining jadallashuvi hamda ommaviy kommunikatsiyaning yangi shakllari paydo bo‘lishi natijasida media matnlarning lingvistik xususiyatlarini tahlil qilish o‘zbek tilshunosligining dolzarb yo‘nalishlaridan biriga aylanmoqda. Tadqiqot obyekti bo‘lgan gender stereotiplarning sotsiopragmatik xarakter-xususiyatlari media matnlar asosida shu kungacha maxsus o‘rganilmagan bo‘lib, bu tadqiqot mavzusining dolzarbligini belgilaydi.</p>
+ <div style="margin-top:18px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:18px 20px;">
+ <div class="detail-k" style="margin-bottom:8px;">Kafedra va yo‘nalish</div>
+ <p style="margin:0;font-size:13.6px;color:var(--text-2);">Mirzo Ulug‘bek nomidagi O‘zbekiston Milliy universiteti, Kompyuter lingvistikasi va amaliy tilshunoslik kafedrasi &middot; “Korpus lingvistikasi. Kompyuter leksikografiyasi. Ontologiya va semantik texnologiyalar” yo‘nalishi.</p>
  </div>
  </div>
  </div>
@@ -525,7 +569,7 @@ tbody tr{cursor:pointer;}
  <div class="grid grid-2">
  <div class="card reveal-el">
  <h4 style="display:flex;align-items:center;gap:10px;"><i class="fas fa-star" style="color:var(--accent);"></i> Ilmiy yangilik</h4>
- <ul class="checklist" style="margin-top:15px;">
+ <ul class="checklist" style="margin-top:16px;">
  <li><i class="fas fa-check-circle"></i>Ijtimoiy tarmoqlar statuslari va postlari tahlili asosida gender stereotiplarning lisoniy va sotsiopragmatik xususiyatlari ilk bor monografik planda yoritildi.</li>
  <li><i class="fas fa-check-circle"></i>Gender stereotiplar nafaqat verbal, balki noverbal vositalar (animatsion, karikatsion tasvirlar) orqali ham ifodalanishi asoslandi.</li>
  <li><i class="fas fa-check-circle"></i>G‘arb va o‘zbek media diskursida gender stereotiplarning til orqali ifodalanish xususiyatlari qiyosiy aniqlandi.</li>
@@ -534,7 +578,7 @@ tbody tr{cursor:pointer;}
  </div>
  <div class="card reveal-el">
  <h4 style="display:flex;align-items:center;gap:10px;"><i class="fas fa-award" style="color:var(--primary);"></i> Amaliy natijalar</h4>
- <ul class="checklist" style="margin-top:15px;">
+ <ul class="checklist" style="margin-top:16px;">
  <li><i class="fas fa-check-circle"></i>Media statuslar va postlarda gender stereotiplarni ifodalovchi lingvistik hamda pragmatik birliklar aniqlandi.</li>
  <li><i class="fas fa-check-circle"></i>Baholovchi stereotipik birliklar va vizual elementlarning o‘zaro uyg‘unligi muhim lingvopragmatik vosita ekanligi dalillandi.</li>
  <li><i class="fas fa-check-circle"></i>Gender stereotiplarning til orqali ifodalanishidagi o‘xshash va farqli jihatlari aniqlandi.</li>
@@ -545,7 +589,7 @@ tbody tr{cursor:pointer;}
  </div>
 
  <div class="subpage" id="sub-tuzilma">
- <p class="section-sub reveal-el" style="margin-bottom:26px;">Kirish, uch bob, xulosa va foydalanilgan adabiyotlar ro‘yxatidan iborat — jami 124 sahifa.</p>
+ <p class="section-sub reveal-el" style="margin-bottom:30px;">Kirish, uch bob, xulosa va foydalanilgan adabiyotlar ro‘yxatidan iborat — jami 124 sahifa.</p>
  <div class="timeline reveal-el">
  <div class="tl-item">
  <span class="pages">3-bet</span>
@@ -584,16 +628,20 @@ tbody tr{cursor:pointer;}
  </div>
  </div>
  </div>
- </section>
+ </div>
+</section>
 
- <!-- ============ PAGE: METODOLOGIYA ============ -->
- <section class="page" id="page-metodologiya" data-title="Metodologiya">
- <div class="section-block-head reveal-el">
+<!-- ============ PAGE: METODOLOGIYA ============ -->
+<section class="page" id="page-metodologiya" data-title="Metodologiya">
+ <div class="page-banner container">
+ <div class="section-head reveal-el">
  <span class="eyebrow"><i class="fas fa-flask"></i> Tahlil dvigateli</span>
  <h2 class="section-title">Metodologiya: matndan sotsiopragmatik xulosagacha</h2>
  <p class="section-sub">Platforma jonli media oqimini yig‘ib, har bir matnni quyidagi to‘rt bosqichda tahlil qiladi va natijani strukturaviy ma’lumot sifatida korpusga saqlaydi.</p>
  </div>
- <div class="steps reveal-el" style="margin-bottom:40px;">
+ </div>
+ <div class="container" style="padding-bottom:88px;">
+ <div class="steps reveal-el" style="margin-bottom:48px;">
  <div class="step"><h4><i class="fas fa-satellite-dish" style="color:var(--primary);"></i> Yig‘ish</h4><p>Telegram, Instagram, Facebook va yetakchi OAV saytlaridan (Daryo.uz, Kun.uz, Gazeta.uz, Qalampir.uz) media matnlar avtomatik yig‘iladi.</p></div>
  <div class="step"><h4><i class="fas fa-spell-check" style="color:var(--accent);"></i> Lingvistik ajratish</h4><p>Matn kirill/lotin transliteratsiyasi, tozalash va tokenizatsiyadan o‘tkaziladi; eksplitsit va implitsit til vositalari ajratiladi.</p></div>
  <div class="step"><h4><i class="fas fa-brain" style="color:var(--info);"></i> Sotsiopragmatik tahlil</h4><p>Nutq aktlari (direktiv, ekspressiv, komissiv, assertiv), stereotip turi, sentiment, gender fokusi va hududiy xoslanish aniqlanadi.</p></div>
@@ -601,7 +649,7 @@ tbody tr{cursor:pointer;}
  </div>
  <div class="grid grid-2">
  <div class="card reveal-el">
- <h4 style="margin-bottom:13px;"><i class="fas fa-tags" style="color:var(--primary);margin-right:8px;"></i>Tahlil mezonlari</h4>
+ <h4 style="margin-bottom:14px;"><i class="fas fa-tags" style="color:var(--primary);margin-right:8px;"></i>Tahlil mezonlari</h4>
  <div class="taxo">
  <span>Stereotip turi</span><span>Sentiment (ijobiy/neytral/salbiy)</span><span>Pragmatik akt</span>
  <span>Eksplitsit vositalar</span><span>Implitsit vositalar</span><span>Gender fokusi</span>
@@ -609,7 +657,7 @@ tbody tr{cursor:pointer;}
  </div>
  </div>
  <div class="card reveal-el">
- <h4 style="margin-bottom:13px;"><i class="fas fa-comments" style="color:var(--accent);margin-right:8px;"></i>Nutq aktlari tizimi (Searle bo‘yicha)</h4>
+ <h4 style="margin-bottom:14px;"><i class="fas fa-comments" style="color:var(--accent);margin-right:8px;"></i>Nutq aktlari tizimi (Searle bo‘yicha)</h4>
  <div class="taxo">
  <span><i class="fas fa-gavel" style="margin-right:5px;"></i>Direktiv — buyruq</span>
  <span><i class="fas fa-face-frown" style="margin-right:5px;"></i>Ekspressiv — hissiyot</span>
@@ -618,15 +666,19 @@ tbody tr{cursor:pointer;}
  </div>
  </div>
  </div>
- </section>
+ </div>
+</section>
 
- <!-- ============ PAGE: MEDIA TAHLIL ============ -->
- <section class="page" id="page-tahlil" data-title="Media tahlil">
- <div class="section-block-head reveal-el">
+<!-- ============ PAGE: MEDIA TAHLIL ============ -->
+<section class="page" id="page-tahlil" data-title="Media tahlil">
+ <div class="page-banner container">
+ <div class="section-head reveal-el">
  <span class="eyebrow"><i class="fas fa-broadcast-tower"></i> Real vaqt</span>
  <h2 class="section-title">Jonli media diskurs lentasi</h2>
  <p class="section-sub">Tizim tomonidan sotsiopragmatik jihatdan tahlil qilingan media statuslar va postlar — video hamda rasmlari bilan birga.</p>
  </div>
+ </div>
+ <div class="container" style="padding-bottom:88px;">
  <div class="feed-toolbar">
  <input type="text" id="feedSearch" class="input" placeholder="Matn bo‘yicha qidirish...">
  <select id="feedSource" class="select"><option value="">Barcha manbalar</option></select>
@@ -639,31 +691,35 @@ tbody tr{cursor:pointer;}
  <button class="btn btn-outline btn-sm" id="feedRefresh"><i class="fas fa-rotate"></i> Yangilash</button>
  </div>
  <div id="feedGrid" class="feed-grid">
- <div class="skeleton" style="height:320px;"></div>
- <div class="skeleton" style="height:320px;"></div>
- <div class="skeleton" style="height:320px;"></div>
+ <div class="skeleton" style="height:340px;"></div>
+ <div class="skeleton" style="height:340px;"></div>
+ <div class="skeleton" style="height:340px;"></div>
  </div>
  <div class="pagination" id="feedPagination"></div>
- </section>
+ </div>
+</section>
 
- <!-- ============ PAGE: STATISTIKA ============ -->
- <section class="page" id="page-statistika" data-title="Statistika">
- <div class="section-block-head reveal-el">
+<!-- ============ PAGE: STATISTIKA ============ -->
+<section class="page" id="page-statistika" data-title="Statistika">
+ <div class="page-banner container">
+ <div class="section-head reveal-el">
  <span class="eyebrow"><i class="fas fa-chart-line"></i> Dashboard</span>
  <h2 class="section-title">Korpus statistikasi</h2>
  <p class="section-sub">Tahlil qilingan barcha media matnlar bo‘yicha umumlashgan ko‘rsatkichlar.</p>
  </div>
- <div class="grid grid-4" style="margin-bottom:24px;">
+ </div>
+ <div class="container" style="padding-bottom:88px;">
+ <div class="grid grid-4" style="margin-bottom:26px;">
  <div class="stat-card reveal-el"><div><div class="lbl">Jami diskurslar</div><div class="val" id="statTotal">0</div></div><div class="stat-ic" style="background:rgba(109,40,217,.12);color:var(--primary);"><i class="fas fa-layer-group"></i></div></div>
  <div class="stat-card reveal-el"><div><div class="lbl">Stereotiplar aniqlandi</div><div class="val" id="statStereo">0</div></div><div class="stat-ic" style="background:rgba(224,48,74,.12);color:var(--danger);"><i class="fas fa-venus-mars"></i></div></div>
- <div class="stat-card reveal-el"><div><div class="lbl">Ijobiy / Salbiy</div><div class="val" id="statPosNeg" style="font-size:19px;">0 / 0</div></div><div class="stat-ic" style="background:rgba(15,157,112,.12);color:var(--success);"><i class="fas fa-scale-balanced"></i></div></div>
+ <div class="stat-card reveal-el"><div><div class="lbl">Ijobiy / Salbiy</div><div class="val" id="statPosNeg" style="font-size:20px;">0 / 0</div></div><div class="stat-ic" style="background:rgba(15,157,112,.12);color:var(--success);"><i class="fas fa-scale-balanced"></i></div></div>
  <div class="stat-card reveal-el"><div><div class="lbl">O‘rtacha aniqlik</div><div class="val" id="statConf">0%</div></div><div class="stat-ic" style="background:rgba(14,165,201,.12);color:var(--info);"><i class="fas fa-bullseye"></i></div></div>
  </div>
- <div class="grid grid-2" style="margin-bottom:20px;">
+ <div class="grid grid-2" style="margin-bottom:22px;">
  <div class="chart-panel reveal-el"><h4><i class="fas fa-wave-square" style="color:var(--primary);"></i> Dinamik tahlil (oxirgi kunlar)</h4><div class="chart-box"><canvas id="lineChart"></canvas></div></div>
  <div class="chart-panel reveal-el"><h4><i class="fas fa-chart-pie" style="color:var(--accent);"></i> Sentiment taqsimoti</h4><div class="chart-box"><canvas id="doughnutChart"></canvas></div></div>
  </div>
- <div class="grid grid-2" style="margin-bottom:20px;">
+ <div class="grid grid-2" style="margin-bottom:22px;">
  <div class="chart-panel reveal-el"><h4><i class="fas fa-venus-mars" style="color:var(--info);"></i> Gender fokusi balansi</h4><div class="chart-box"><canvas id="genderChart"></canvas></div></div>
  <div class="chart-panel reveal-el"><h4><i class="fas fa-map-location-dot" style="color:var(--success);"></i> Hududiy taqsimot</h4><div class="chart-box"><canvas id="regionChart"></canvas></div></div>
  </div>
@@ -671,15 +727,19 @@ tbody tr{cursor:pointer;}
  <h4><i class="fas fa-cloud" style="color:var(--warning);"></i> Kalit so‘zlar buluti</h4>
  <div class="chart-box tall"><canvas id="wordCloudCanvas" style="width:100%;height:100%;"></canvas></div>
  </div>
- </section>
+ </div>
+</section>
 
- <!-- ============ PAGE: KORPUS ============ -->
- <section class="page" id="page-korpus" data-title="Korpus">
- <div class="section-block-head reveal-el">
+<!-- ============ PAGE: KORPUS ============ -->
+<section class="page" id="page-korpus" data-title="Korpus">
+ <div class="page-banner container">
+ <div class="section-head reveal-el">
  <span class="eyebrow"><i class="fas fa-database"></i> To‘liq korpus</span>
  <h2 class="section-title">Media korpus jadvali</h2>
  <p class="section-sub">Barcha tahlil qilingan yozuvlarni qidiring, filtrlang va ilmiy foydalanish uchun eksport qiling.</p>
  </div>
+ </div>
+ <div class="container" style="padding-bottom:88px;">
  <div class="feed-toolbar">
  <input type="text" id="corpusSearch" class="input" placeholder="Matn bo‘yicha qidirish...">
  <select id="corpusSource" class="select"><option value="">Barcha manbalar</option></select>
@@ -700,15 +760,19 @@ tbody tr{cursor:pointer;}
  </table>
  </div>
  <div class="pagination" id="corpusPagination"></div>
- </section>
+ </div>
+</section>
 
- <!-- ============ PAGE: MUALLIF ============ -->
- <section class="page" id="page-muallif" data-title="Muallif">
- <div class="section-block-head reveal-el" style="text-align:center;max-width:none;">
+<!-- ============ PAGE: MUALLIF ============ -->
+<section class="page" id="page-muallif" data-title="Muallif">
+ <div class="page-banner container">
+ <div class="section-head center reveal-el" style="margin-left:auto;margin-right:auto;">
  <span class="eyebrow"><i class="fas fa-users"></i> Ilmiy jamoa</span>
  <h2 class="section-title">Muallif va ilmiy rahbar</h2>
  </div>
- <div class="grid grid-2 reveal-el" style="max-width:720px;margin:0 auto 36px;">
+ </div>
+ <div class="container" style="padding-bottom:88px;">
+ <div class="grid grid-2 reveal-el" style="max-width:760px;margin:0 auto 40px;">
  <div class="profile-card">
  <div class="avatar">ZN</div>
  <h4>Zaripboyeva Nafosat Maratovna</h4>
@@ -716,42 +780,62 @@ tbody tr{cursor:pointer;}
  <p>10.00.11 — Amaliy va kompyuter lingvistikasi yo‘nalishi. Mirzo Ulug‘bek nomidagi O‘zbekiston Milliy universiteti, Kompyuter lingvistikasi va amaliy tilshunoslik kafedrasi.</p>
  </div>
  <div class="profile-card">
- <div class="avatar" style="background:linear-gradient(135deg,#3d2b7a,#6d28d9 45%,#c026a3);">RS</div>
+ <div class="avatar" style="background:var(--grad-hero);">RS</div>
  <h4>R.R. Sayfullayeva</h4>
  <div class="role">Ilmiy rahbar</div>
  <p>Filologiya fanlari doktori, professor. Mirzo Ulug‘bek nomidagi O‘zbekiston Milliy universiteti.</p>
  </div>
  </div>
- <div class="reveal-el" style="max-width:620px;margin:0 auto;">
+ <div class="reveal-el" style="max-width:640px;margin:0 auto;">
  <div class="cite-box">
  Zaripboyeva, N. M. (2026). <em>Media diskursdagi gender stereotiplarning sotsiopragmatik xususiyatlari (media statuslar va media postlar tahlilida)</em>
  [Falsafa doktori (PhD) dissertatsiyasi, 10.00.11 — Amaliy va kompyuter lingvistikasi]. Mirzo Ulug‘bek nomidagi O‘zbekiston Milliy universiteti. Ilmiy rahbar: R.R. Sayfullayeva.
- <div><button class="btn btn-sm btn-outline" id="copyCite" style="margin-top:13px;"><i class="fas fa-copy"></i> Iqtibosni nusxalash</button></div>
+ <div><button class="btn btn-sm btn-outline" id="copyCite" style="margin-top:14px;"><i class="fas fa-copy"></i> Iqtibosni nusxalash</button></div>
  </div>
  </div>
- <div class="reveal-el" style="max-width:620px;margin:34px auto 0;text-align:center;color:var(--text-3);font-size:12.5px;">
- Mirzo Ulug‘bek nomidagi O‘zbekiston Milliy universiteti &middot; Kompyuter lingvistikasi va amaliy tilshunoslik kafedrasi &middot; Toshkent, O‘zbekiston
  </div>
- </section>
+</section>
 
- </main>
+</main>
 
- <footer class="appfoot">
+<!-- ============ FOOTER ============ -->
+<footer id="aloqa">
+ <div class="container">
+ <div>
+ <div class="brand" style="color:#fff;margin-bottom:16px;">
+ <span class="brand-mark"><svg class="logo-icon" width="20" height="20"><use href="#logo-mark"></use></svg></span>
+ <span>GenderDiskurs.uz</span>
+ </div>
+ <p>Media diskursdagi gender stereotiplarning sotsiopragmatik xususiyatlarini o‘rganuvchi ilmiy-tahliliy platforma. PhD dissertatsiyasi doirasida ishlab chiqilgan.</p>
+ </div>
+ <div>
+ <h5>Bo‘limlar</h5>
+ <a data-nav="tadqiqot">Tadqiqot haqida</a>
+ <a data-nav="metodologiya">Metodologiya</a>
+ <a data-nav="tahlil">Media tahlil</a>
+ <a data-nav="statistika">Statistika</a>
+ <a data-nav="korpus">Media korpus</a>
+ </div>
+ <div>
+ <h5>Muassasa</h5>
+ <p style="margin-bottom:8px;">Mirzo Ulug‘bek nomidagi O‘zbekiston Milliy universiteti</p>
+ <p style="margin-bottom:8px;">Kompyuter lingvistikasi va amaliy tilshunoslik kafedrasi</p>
+ <p>10.00.11 — Amaliy va kompyuter lingvistikasi</p>
+ </div>
+ </div>
+ <div class="container foot-bottom">
  <span>&copy; <span id="yearNow">2026</span> GenderDiskurs.uz — Barcha huquqlar himoyalangan.</span>
- <span style="display:flex;gap:14px;">
- <a href="#/tadqiqot" data-nav="tadqiqot">Tadqiqot</a>
- <a href="#/korpus" data-nav="korpus">Korpus</a>
- <a href="#/muallif" data-nav="muallif">Muallif</a>
- </span>
- </footer>
+ <span>Toshkent, O‘zbekiston</span>
  </div>
-</div>
+</footer>
+
+<button id="backToTop"><i class="fas fa-arrow-up"></i></button>
 
 <div class="modal-overlay" id="detailModal">
  <div class="modal-box">
  <div class="modal-head">
  <h3><i class="fas fa-microscope" style="color:var(--primary);"></i> Sotsiopragmatik tahlil natijasi</h3>
- <button class="icon-btn" id="closeModal"><i class="fas fa-times"></i></button>
+ <button class="icon-btn" id="closeModal" style="border-color:var(--border);color:var(--text);"><i class="fas fa-times"></i></button>
  </div>
  <div class="modal-body" id="modalBody"></div>
  </div>
@@ -931,7 +1015,7 @@ function renderFeed(){
  + '<button class="btn btn-outline btn-sm" onclick="changeFeedPage(1)" '+(state.feedPage===totalPages?'disabled':'')+'><i class="fas fa-chevron-right"></i></button>'
  ) : '';
 }
-function changeFeedPage(dir){ state.feedPage += dir; renderFeed(); document.getElementById('pageViewport').scrollTo({top:0,behavior:'smooth'}); }
+function changeFeedPage(dir){ state.feedPage += dir; renderFeed(); window.scrollTo({top:0,behavior:'smooth'}); }
 ['feedSearch','feedSource','feedSentiment'].forEach(function(id){
  document.getElementById(id).addEventListener('input', function(){ state.feedPage=1; renderFeed(); });
 });
@@ -975,8 +1059,8 @@ function renderStats(){
  document.getElementById('statConf').textContent = conf + '%';
 
  var isDark = document.documentElement.getAttribute('data-theme')==='dark';
- Chart.defaults.color = isDark ? '#b3aacf' : '#5f5877';
- Chart.defaults.borderColor = isDark ? '#2b2444' : '#e4e0f3';
+ Chart.defaults.color = isDark ? '#b6aed0' : '#635d78';
+ Chart.defaults.borderColor = isDark ? '#2c2545' : '#e7e3f6';
 
  if(lineChart) lineChart.destroy();
  lineChart = new Chart(document.getElementById('lineChart').getContext('2d'), {
@@ -1072,7 +1156,7 @@ function renderCorpusTable(){
  '<button class="btn btn-outline btn-sm" onclick="changeCorpusPage(-1)" '+(state.corpusPage===1?'disabled':'')+'><i class="fas fa-chevron-left"></i></button>'
  + '<span>'+state.corpusPage+' / '+totalPages+' ('+items.length+' ta yozuv)</span>'
  + '<button class="btn btn-outline btn-sm" onclick="changeCorpusPage(1)" '+(state.corpusPage===totalPages?'disabled':'')+'><i class="fas fa-chevron-right"></i></button>'
- ) : '<span style="font-size:12px;color:var(--text-3);">Jami: '+items.length+' ta yozuv</span>';
+ ) : '<span style="font-size:12.5px;color:var(--text-3);">Jami: '+items.length+' ta yozuv</span>';
 }
 function changeCorpusPage(dir){ state.corpusPage += dir; renderCorpusTable(); }
 ['corpusSearch','corpusSource','corpusSentiment'].forEach(function(id){
@@ -1110,8 +1194,7 @@ document.getElementById('copyCite').addEventListener('click', function(){
 /* ---------- theme toggle ---------- */
 function applyTheme(mode){
  document.documentElement.setAttribute('data-theme', mode);
- var btn = document.getElementById('themeToggle');
- btn.innerHTML = mode==='dark' ? '<i class="fas fa-sun"></i> <span>Kunduzgi rejim</span>' : '<i class="fas fa-moon"></i> <span>Tungi rejim</span>';
+ document.getElementById('themeToggle').innerHTML = mode==='dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
  try{ localStorage.setItem('gd_theme', mode); }catch(e){}
  if(state.loaded && currentPage==='statistika') renderStats();
 }
@@ -1127,8 +1210,13 @@ document.getElementById('themeToggle').addEventListener('click', function(){
 /* ============ ROUTER — page-to-page navigation ============ */
 var PAGES = ['home','tadqiqot','metodologiya','tahlil','statistika','korpus','muallif'];
 var currentPage = 'home';
-var pageViewport = document.getElementById('pageViewport');
 var progressBar = document.getElementById('pageProgress');
+var nav = document.getElementById('topnav');
+
+function updateNavAppearance(){
+ var onHeroTop = currentPage==='home' && window.scrollY<=40;
+ nav.classList.toggle('scrolled', !onHeroTop);
+}
 
 function revealPage(pageEl){
  var els = pageEl.querySelectorAll('.reveal-el');
@@ -1140,11 +1228,17 @@ function revealPage(pageEl){
  });
 }
 
+function setActiveNavLinks(pageId){
+ document.querySelectorAll('#navlinks a, #mobileMenu a').forEach(function(a){
+ a.classList.toggle('active', a.dataset.nav===pageId);
+ });
+}
+
 function navigate(pageId, opts){
  opts = opts || {};
  if(PAGES.indexOf(pageId) === -1) pageId = 'home';
  var isSame = pageId === currentPage;
- if(isSame && !opts.force){ closeSidebarMobile(); return; }
+ if(isSame && !opts.force){ closeMobile(); return; }
 
  progressBar.classList.add('on');
  progressBar.style.width = '65%';
@@ -1160,14 +1254,13 @@ function navigate(pageId, opts){
  nextEl.classList.add('p-enter');
  revealPage(nextEl);
  }
- pageViewport.scrollTo({top:0, behavior:'instant' in document.documentElement.style ? 'instant' : 'auto'});
+ window.scrollTo(0,0);
  currentPage = pageId;
+ setActiveNavLinks(pageId);
+ updateNavAppearance();
 
- document.querySelectorAll('.sb-nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.page===pageId); });
  var titleEl = nextEl ? nextEl.dataset.title : 'Bosh sahifa';
- document.getElementById('crumbTitle').textContent = titleEl;
  document.title = titleEl + ' — GenderDiskurs.uz';
-
  if(!opts.skipHash){ history.replaceState(null, '', '#/' + pageId); }
 
  progressBar.style.width = '100%';
@@ -1177,7 +1270,7 @@ function navigate(pageId, opts){
  if(pageId==='tahlil' && state.loaded) renderFeed();
  if(pageId==='korpus' && state.loaded) renderCorpusTable();
 
- closeSidebarMobile();
+ closeMobile();
  }, isSame ? 0 : 160);
 }
 
@@ -1185,12 +1278,6 @@ document.querySelectorAll('[data-nav]').forEach(function(el){
  el.addEventListener('click', function(e){
  e.preventDefault();
  navigate(el.dataset.nav);
- });
-});
-document.querySelectorAll('.sb-nav a').forEach(function(a){
- a.addEventListener('click', function(e){
- e.preventDefault();
- navigate(a.dataset.page);
  });
 });
 window.addEventListener('hashchange', function(){
@@ -1209,21 +1296,22 @@ document.getElementById('tadqiqotTabs').addEventListener('click', function(e){
  if(target){ target.classList.add('active'); revealPage(target); }
 });
 
-/* ---------- mobile sidebar drawer ---------- */
-var sidebar = document.getElementById('sidebar');
-var mobileOverlay = document.getElementById('mobileOverlay');
-function openSidebarMobile(){ sidebar.classList.add('open'); mobileOverlay.classList.add('open'); }
-function closeSidebarMobile(){ sidebar.classList.remove('open'); mobileOverlay.classList.remove('open'); }
-document.getElementById('navToggle').addEventListener('click', openSidebarMobile);
-document.getElementById('sidebarClose').addEventListener('click', closeSidebarMobile);
-mobileOverlay.addEventListener('click', closeSidebarMobile);
-
-/* back-to-top (scrolls current page viewport) */
-var backBtn = document.getElementById('backToTop');
-pageViewport.addEventListener('scroll', function(){
- backBtn.style.opacity = pageViewport.scrollTop > 400 ? '1' : '.4';
+/* ---------- nav / scroll behaviour ---------- */
+window.addEventListener('scroll', function(){
+ updateNavAppearance();
+ var backBtn = document.getElementById('backToTop');
+ if(window.scrollY>600) backBtn.classList.add('show'); else backBtn.classList.remove('show');
 });
-backBtn.addEventListener('click', function(){ pageViewport.scrollTo({top:0, behavior:'smooth'}); });
+document.getElementById('backToTop').addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+/* ---------- mobile menu drawer ---------- */
+var mobileToggle = document.getElementById('mobileToggle');
+var mobileMenu = document.getElementById('mobileMenu');
+var mobileOverlay = document.getElementById('mobileOverlay');
+function closeMobile(){ mobileMenu.classList.remove('open'); mobileOverlay.classList.remove('open'); }
+mobileToggle.addEventListener('click', function(){ mobileMenu.classList.add('open'); mobileOverlay.classList.add('open'); });
+document.getElementById('mobileClose').addEventListener('click', closeMobile);
+mobileOverlay.addEventListener('click', closeMobile);
 
 /* strip marquee duplicate for seamless loop */
 (function(){
@@ -1237,8 +1325,8 @@ backBtn.addEventListener('click', function(){ pageViewport.scrollTo({top:0, beha
  if(PAGES.indexOf(id)===-1) id = 'home';
  currentPage = id;
  document.getElementById('page-' + id).classList.add('active','p-enter');
- document.querySelectorAll('.sb-nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.page===id); });
- document.getElementById('crumbTitle').textContent = document.getElementById('page-' + id).dataset.title;
+ setActiveNavLinks(id);
+ updateNavAppearance();
  revealPage(document.getElementById('page-' + id));
 })();
 loadCorpus();
